@@ -1,0 +1,419 @@
+{
+  "criteria": [
+    {
+      "key": "price",
+      "label": "가격 경쟁력",
+      "desc": "실구매가가 경쟁 평균보다 낮을수록 높은 점수"
+    },
+    {
+      "key": "offer",
+      "label": "오퍼·혜택",
+      "desc": "쿠폰·사은품·무료배송·묶음 구성 등 지금 사야 할 이유"
+    },
+    {
+      "key": "firstView",
+      "label": "첫 화면",
+      "desc": "스크롤 전 3초 안에 '무엇이 좋은지' 전달되는지"
+    },
+    {
+      "key": "usp",
+      "label": "USP 명확성",
+      "desc": "경쟁사와 다른 점이 한 문장으로 정리되는지"
+    },
+    {
+      "key": "trust",
+      "label": "신뢰 요소",
+      "desc": "인증·수상·판매량·언론·전문가 등 근거"
+    },
+    {
+      "key": "review",
+      "label": "리뷰 파워",
+      "desc": "리뷰 수·평점·포토리뷰 비중·상단 노출"
+    },
+    {
+      "key": "visual",
+      "label": "비주얼·연출",
+      "desc": "제품 사진·GIF·영상 품질, 사용 장면 연출"
+    },
+    {
+      "key": "ease",
+      "label": "구매 편의",
+      "desc": "옵션 단순함·배송 안내·교환/환불 안내의 명확성"
+    }
+  ],
+  "techCatalog": [
+    {
+      "cat": "광고 전환추적",
+      "items": [
+        {
+          "key": "metaPixel",
+          "name": "Meta 픽셀",
+          "hint": "fbq(, connect.facebook.net/.../fbevents.js",
+          "patterns": [
+            "connect.facebook.net/.*fbevents",
+            "fbq\\("
+          ],
+          "idRegex": "fbq\\(\\s*[\"']init[\"']\\s*,\\s*[\"'](\\d{8,20})"
+        },
+        {
+          "key": "metaCapi",
+          "name": "Meta 전환 API(CAPI)",
+          "hint": "서버 연동이라 소스에 직접 안 보임 — 카페24 앱/파트너 연동 흔적으로 추정",
+          "patterns": [
+            "capi",
+            "conversions-api",
+            "facebook_capi",
+            "fbCapi"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "naverWcs",
+          "name": "네이버 전환추적(wcs)",
+          "hint": "wcs.naver.net/wcslog.js, wcs_add, wcs_do",
+          "patterns": [
+            "wcs\\.naver\\.net",
+            "wcs_add",
+            "wcs_do"
+          ],
+          "idRegex": "wcs_add\\[[\"']wa[\"']\\]\\s*=\\s*[\"']([a-z0-9_]+)"
+        },
+        {
+          "key": "kakaoPixel",
+          "name": "카카오 픽셀",
+          "hint": "t1.daumcdn.net/kas/static/kp.js, kakaoPixel(",
+          "patterns": [
+            "daumcdn\\.net/kas/static/kp\\.js",
+            "kakaoPixel\\("
+          ],
+          "idRegex": "kakaoPixel\\(\\s*[\"'](\\d{6,25})"
+        },
+        {
+          "key": "googleAds",
+          "name": "구글 애즈 전환",
+          "hint": "gtag config AW-XXXXXXX",
+          "patterns": [
+            "AW-\\d{6,12}",
+            "googleadservices\\.com"
+          ],
+          "idRegex": "(AW-\\d{6,12})"
+        },
+        {
+          "key": "tiktokPixel",
+          "name": "틱톡 픽셀",
+          "hint": "analytics.tiktok.com, ttq.load",
+          "patterns": [
+            "analytics\\.tiktok\\.com",
+            "ttq\\.load"
+          ],
+          "idRegex": "ttq\\.load\\(\\s*[\"']([A-Z0-9]+)"
+        },
+        {
+          "key": "criteo",
+          "name": "크리테오",
+          "hint": "static.criteo.net",
+          "patterns": [
+            "criteo\\.(net|com)"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "mobon",
+          "name": "모비온(인라이플)",
+          "hint": "mobon.net, enliple",
+          "patterns": [
+            "mobon\\.net",
+            "enliple"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "dable",
+          "name": "데이블",
+          "hint": "static.dable.io",
+          "patterns": [
+            "dable\\.io"
+          ],
+          "idRegex": null
+        }
+      ]
+    },
+    {
+      "cat": "웹 분석",
+      "items": [
+        {
+          "key": "ga4",
+          "name": "GA4",
+          "hint": "gtag config G-XXXXXXX",
+          "patterns": [
+            "[\"'=]G-[A-Z0-9]{6,12}",
+            "google-analytics\\.com/g/collect"
+          ],
+          "idRegex": "(G-[A-Z0-9]{6,12})"
+        },
+        {
+          "key": "gtm",
+          "name": "구글 태그 매니저",
+          "hint": "googletagmanager.com/gtm.js?id=GTM-",
+          "patterns": [
+            "googletagmanager\\.com/gtm\\.js",
+            "GTM-[A-Z0-9]{4,10}"
+          ],
+          "idRegex": "(GTM-[A-Z0-9]{4,10})"
+        },
+        {
+          "key": "clarity",
+          "name": "MS Clarity",
+          "hint": "clarity.ms/tag",
+          "patterns": [
+            "clarity\\.ms"
+          ],
+          "idRegex": "clarity\\.ms/tag/([a-z0-9]+)"
+        },
+        {
+          "key": "hotjar",
+          "name": "Hotjar",
+          "hint": "static.hotjar.com",
+          "patterns": [
+            "hotjar\\.com"
+          ],
+          "idRegex": "hjid\\s*[:=]\\s*(\\d+)"
+        },
+        {
+          "key": "beusable",
+          "name": "뷰저블",
+          "hint": "beusable.net",
+          "patterns": [
+            "beusable\\.net"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "acecounter",
+          "name": "에이스카운터",
+          "hint": "acecounter.com",
+          "patterns": [
+            "acecounter\\.com"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "bigin",
+          "name": "빅인(Bigin)",
+          "hint": "bigin.io",
+          "patterns": [
+            "bigin\\.io"
+          ],
+          "idRegex": null
+        }
+      ]
+    },
+    {
+      "cat": "리뷰·CRM·상담",
+      "items": [
+        {
+          "key": "crema",
+          "name": "크리마 리뷰",
+          "hint": "crema.me",
+          "patterns": [
+            "crema\\.me"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "vreview",
+          "name": "브이리뷰",
+          "hint": "vreview.tv",
+          "patterns": [
+            "vreview\\.tv"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "alphareview",
+          "name": "알파리뷰",
+          "hint": "alph.kr",
+          "patterns": [
+            "alph\\.kr",
+            "alpha-review"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "channeltalk",
+          "name": "채널톡",
+          "hint": "cdn.channel.io",
+          "patterns": [
+            "channel\\.io",
+            "ChannelIO\\("
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "groobee",
+          "name": "그루비",
+          "hint": "groobee.net",
+          "patterns": [
+            "groobee\\.(net|io)"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "kakaoSync",
+          "name": "카카오 싱크·채널",
+          "hint": "developers.kakao.com/sdk, Kakao.init",
+          "patterns": [
+            "developers\\.kakao\\.com/sdk",
+            "Kakao\\.init",
+            "kakao_sdk",
+            "kakao\\.min\\.js"
+          ],
+          "idRegex": null
+        }
+      ]
+    },
+    {
+      "cat": "간편결제",
+      "items": [
+        {
+          "key": "naverPay",
+          "name": "네이버페이",
+          "hint": "pay.naver.com 버튼 스크립트",
+          "patterns": [
+            "pay\\.naver\\.com",
+            "naverpay",
+            "npay"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "kakaoPay",
+          "name": "카카오페이",
+          "hint": "kakaopay",
+          "patterns": [
+            "kakaopay"
+          ],
+          "idRegex": null
+        },
+        {
+          "key": "tossPay",
+          "name": "토스페이",
+          "hint": "toss",
+          "patterns": [
+            "tosspayments",
+            "toss\\.im",
+            "tosspay"
+          ],
+          "idRegex": null
+        }
+      ]
+    }
+  ],
+  "platforms": [
+    {
+      "name": "카페24",
+      "hosting": "카페24 쇼핑몰 호스팅",
+      "p": [
+        "cafe24\\.com",
+        "cafe24img\\.com",
+        "echosting\\.cafe24",
+        "ec-base"
+      ]
+    },
+    {
+      "name": "아임웹",
+      "hosting": "아임웹 호스팅",
+      "p": [
+        "imweb\\.me",
+        "cdn\\.imweb",
+        "imweb"
+      ]
+    },
+    {
+      "name": "고도몰",
+      "hosting": "NHN커머스 고도몰 호스팅",
+      "p": [
+        "godomall",
+        "godo\\.co\\.kr",
+        "nhn-commerce"
+      ]
+    },
+    {
+      "name": "메이크샵",
+      "hosting": "메이크샵 호스팅",
+      "p": [
+        "makeshop\\.co\\.kr",
+        "makeshop"
+      ]
+    },
+    {
+      "name": "식스샵",
+      "hosting": "식스샵 호스팅",
+      "p": [
+        "sixshop\\.com"
+      ]
+    },
+    {
+      "name": "Shopify",
+      "hosting": "Shopify 호스팅",
+      "p": [
+        "cdn\\.shopify\\.com",
+        "myshopify\\.com"
+      ]
+    },
+    {
+      "name": "네이버 스마트스토어",
+      "hosting": "네이버 (자체 인프라)",
+      "p": [
+        "smartstore\\.naver\\.com",
+        "brand\\.naver\\.com",
+        "shop-phinf\\.pstatic\\.net"
+      ]
+    },
+    {
+      "name": "쿠팡",
+      "hosting": "쿠팡 (자체 인프라)",
+      "p": [
+        "coupang\\.com",
+        "coupangcdn\\.com"
+      ]
+    },
+    {
+      "name": "올리브영",
+      "hosting": "CJ올리브영 (자체 인프라)",
+      "p": [
+        "oliveyoung\\.co\\.kr"
+      ]
+    },
+    {
+      "name": "무신사",
+      "hosting": "무신사 (자체 인프라)",
+      "p": [
+        "musinsa\\.com"
+      ]
+    },
+    {
+      "name": "29CM",
+      "hosting": "29CM (자체 인프라)",
+      "p": [
+        "29cm\\.co\\.kr"
+      ]
+    },
+    {
+      "name": "Wix",
+      "hosting": "Wix 호스팅",
+      "p": [
+        "wixstatic\\.com",
+        "wix\\.com"
+      ]
+    },
+    {
+      "name": "워드프레스(우커머스)",
+      "hosting": "워드프레스 자체/외부 호스팅",
+      "p": [
+        "wp-content",
+        "woocommerce"
+      ]
+    }
+  ]
+}
