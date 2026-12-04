@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경쟁사 상세페이지 분석</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#fff; --line:#e5e7eb; --line2:#f0f1f3;
+    --ink:#111827; --ink2:#4b5563; --ink3:#9ca3af;
+    --head:#2b2f36; --head2:#3a3f47;
+    --ours:#2563EB; --oursBg:#eef3ff; --avg:#F59E0B; --comp:#b6bcc6;
+    --good:#15803d; --goodBg:#ecfdf3; --warn:#b45309; --warnBg:#fff7e6; --bad:#b91c1c; --badBg:#fef2f2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Pretendard,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
+       word-break:keep-all;overflow-wrap:break-word;}
+  p,li,td,.txt{text-wrap:pretty}
+  h1,h2,h3,.ttl{text-wrap:balance}
+
+  header{background:var(--head);color:#fff;padding:22px 32px 0}
+  .h-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .h-top h1{font-size:22px;font-weight:700;letter-spacing:-.3px}
+  .h-sub{font-size:13px;color:#c3c8d0;margin-top:2px}
+  .h-meta{font-size:12px;color:#c3c8d0;text-align:right}
+  nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+  nav button{background:none;border:0;color:#c3c8d0;font:inherit;font-size:14px;font-weight:600;padding:12px 16px;cursor:pointer;
+             border-bottom:3px solid transparent;white-space:nowrap}
+  nav button:hover{color:#fff}
+  nav button.on{color:#fff;border-bottom-color:var(--ours)}
+
+  .sample{background:var(--warnBg);color:var(--warn);border-bottom:1px solid #f5d9a8;padding:10px 32px;font-size:13px;font-weight:600}
+  main{max-width:1280px;margin:0 auto;padding:24px 32px 60px}
+  .tab{display:none}.tab.on{display:block}
+  .sec-title{font-size:17px;font-weight:700;margin:28px 0 12px}
+  .sec-title:first-child{margin-top:0}
+  .sec-desc{color:var(--ink2);font-size:13px;margin:-6px 0 14px}
+
+  .grid{display:grid;gap:16px}
+  .g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{font-size:15px;font-weight:700;margin-bottom:12px}
+
+  .kpi .lbl{font-size:13px;color:var(--ink2);font-weight:500}
+  .kpi .val{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-top:4px}
+  .kpi .val small{font-size:15px;font-weight:600;color:var(--ink2);margin-left:2px}
+  .kpi .cmp{font-size:12.5px;margin-top:4px;color:var(--ink2)}
+  .neg{color:var(--bad);font-weight:600}.pos{color:var(--good);font-weight:600}
+
+  .diag{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .diag li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--badBg);border-radius:10px;color:#3b1d1d}
+  .diag .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+
+  .chart-box{position:relative;height:320px}
+  .legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink2);margin-bottom:8px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:#f8f9fb;color:var(--ink2);font-weight:600;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+  tr.ours td{background:var(--oursBg)}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .b-ours{background:var(--ours);color:#fff}
+  .b-p1{background:var(--badBg);color:var(--bad)}.b-p2{background:var(--warnBg);color:var(--warn)}.b-p3{background:#f1f3f6;color:var(--ink2)}
+  .b-yes{background:var(--goodBg);color:var(--good)}.b-no{background:#f1f3f6;color:var(--ink3)}
+
+  .brand-name{font-weight:700;white-space:nowrap}
+  .brand-name .badge{margin-left:6px}
+
+  /* 상세페이지 카드 */
+  .pcard{border-left:4px solid var(--comp)}
+  .pcard.ours{border-left-color:var(--ours)}
+  .pcard .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .pcard .top a{font-size:12px;color:var(--ink3);text-decoration:none}
+  .pcard .top a:hover{color:var(--ours)}
+  .hero{font-size:15px;font-weight:700;background:#f8f9fb;border-radius:8px;padding:10px 12px;margin-bottom:14px}
+  .hero small{display:block;font-size:11.5px;color:var(--ink3);font-weight:600;margin-bottom:2px}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+  .flow span{background:#f1f3f6;border-radius:6px;padding:3px 9px;font-size:12.5px}
+  .flow b{color:var(--ink3);font-weight:400;font-size:11px}
+  .row{display:flex;gap:10px;margin-bottom:8px;font-size:13px}
+  .row .k{flex:none;width:68px;color:var(--ink3);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--oursBg);color:#1e40af}
+  .chip.t{background:var(--goodBg);color:var(--good)}
+  .chip.x{background:var(--badBg);color:var(--bad)}
+  .chip.p{background:#f1f3f6;color:var(--ink2)}
+
+  /* 점수표 히트맵 */
+  .heat td.sc{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;width:88px}
+  .s1{background:#fde2e2;color:#7f1d1d}.s2{background:#fdeedd;color:#7c3d0a}.s3{background:#f3f4f6;color:#374151}.s4{background:#dfe9ff;color:#1e3a8a}.s5{background:#bfd3ff;color:#1e3a8a}
+  .heat th.c{text-align:center}
+  .heat tr.total td{font-weight:700;border-top:2px solid var(--line)}
+
+  .crit{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;font-size:13.5px}
+  .crit dt{font-weight:700}.crit dd{color:var(--ink2)}
+  .note{font-size:12.5px;color:var(--ink3);margin-top:10px}
+  a.u{color:var(--ours);text-decoration:none;word-break:break-all}
+</style>
+</head>
+<body>
+<header>
+  <div class="h-top">
+    <div>
+      <h1 id="title">경쟁사 상세페이지 분석</h1>
+      <div class="h-sub" id="sub"></div>
+    </div>
+    <div class="h-meta" id="meta"></div>
+  </div>
+  <nav id="nav">
+    <button data-t="summary" class="on">종합 요약</button>
+    <button data-t="price">가격·오퍼</button>
+    <button data-t="page">상세페이지 구조</button>
+    <button data-t="review">리뷰</button>
+    <button data-t="score">점수표</button>
+    <button data-t="action">개선 액션</button>
+    <button data-t="source">분석 대상·기준</button>
+  </nav>
+</header>
+<div class="sample" id="sampleBar" hidden>예시 데이터입니다. 실제 URL을 분석하면 이 내용이 실제 결과로 바뀝니다.</div>
+
+<main>
+  <!-- 종합 요약 -->
+  <section class="tab on" id="t-summary">
+    <div class="grid g4" id="kpis"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>핵심 진단: 왜 구매가 안 나오나</h3>
+        <ul class="diag" id="diag"></ul>
+      </div>
+      <div class="card">
+        <h3>우리 vs 경쟁 평균 (항목별 5점 만점)</h3>
+        <div class="legend"><span><i style="background:var(--ours)"></i>우리 브랜드</span><span><i style="background:var(--avg)"></i>경쟁사 평균</span></div>
+        <div class="chart-box" style="height:300px"><canvas id="radar"></canvas></div>
+      </div>
+    </div>
+    <div class="sec-title">지금 바로 고칠 것</div>
+    <div class="grid g3" id="topActions"></div>
+  </section>
+
+  <!-- 가격·오퍼 -->
+  <section class="tab" id="t-price">
+    <div class="sec-title">실구매가 비교</div>
+    <p class="sec-desc">쿠폰 적용 전 판매가 기준. 우리 브랜드는 파란색으로 표시</p>
+    <div class="card"><div class="chart-box" style="height:260px"><canvas id="priceChart"></canvas></div></div>
+    <div class="sec-title">오퍼 구성 비교</div>
+    <div class="tbl-wrap"><table id="offerTbl"></table></div>
+  </section>
+
+  <!-- 상세페이지 -->
+  <section class="tab" id="t-page">
+    <div class="sec-title">상세페이지 흐름과 설득 포인트</div>
+    <p class="sec-desc">첫 화면 메시지 → 섹션 순서 → USP·신뢰 요소 → 구매 장벽 순으로 정리</p>
+    <div class="grid g2" id="pageCards"></div>
+  </section>
+
+  <!-- 리뷰 -->
+  <section class="tab" id="t-review">
+    <div class="grid g2">
+      <div class="card"><h3>리뷰 수</h3><div class="chart-box" style="height:240px"><canvas id="reviewChart"></canvas></div></div>
+      <div class="card"><h3>포토리뷰 비중 (%)</h3><div class="chart-box" style="height:240px"><canvas id="photoChart"></canvas></div></div>
+    </div>
+    <div class="sec-title">리뷰에서 반복되는 말</div>
+    <div class="tbl-wrap"><table id="reviewTbl"></table></div>
+  </section>
+
+  <!-- 점수표 -->
+  <section class="tab" id="t-score">
+    <div class="sec-title">항목별 점수표</div>
+    <p class="sec-desc">1~5점. 우리 점수가 경쟁 최고점보다 2점 이상 낮은 항목이 우선 개선 대상</p>
+    <div class="tbl-wrap"><table class="heat" id="scoreTbl"></table></div>
+  </section>
+
+  <!-- 개선 액션 -->
+  <section class="tab" id="t-action">
+    <div class="sec-title">개선 액션 리스트</div>
+    <p class="sec-desc">즉시 = 이번 주 안에 바꿀 수 있는 것, 이번 달 = 소재·촬영 필요, 중장기 = 제작 비용 발생</p>
+    <div class="tbl-wrap"><table id="actionTbl"></table></div>
+  </section>
+
+  <!-- 분석 대상 -->
+  <section class="tab" id="t-source">
+    <div class="sec-title">분석 대상</div>
+    <div class="tbl-wrap"><table id="srcTbl"></table></div>
+    <div class="sec-title">점수 기준</div>
+    <div class="card"><dl class="crit" id="crit"></dl>
+      <p class="note">점수는 상세페이지를 직접 확인한 정성 평가입니다. 가격 경쟁력만 실구매가로 계산한 상대 점수입니다.</p></div>
+  </section>
+</main>
+
+<script>
+const D = window.DATA;
+const won = n => n.toLocaleString('ko-KR') + '원';
+const fmt = n => n.toLocaleString('ko-KR');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ours = D.brands.find(b => b.isOurs);
+const comps = D.brands.filter(b => !b.isOurs);
+const avg = arr => arr.reduce((a,b)=>a+b,0) / (arr.length || 1);
+const total = b => D.criteria.reduce((s,c)=>s+(b.scores[c.key]||0),0);
+const maxTotal = D.criteria.length * 5;
+const brandCell = b => `<span class="brand-name">${esc(b.name)}${b.isOurs?'<span class="badge b-ours">우리</span>':''}</span>`;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// header
+document.getElementById('title').textContent = D.meta.title;
+document.getElementById('sub').textContent = `${D.meta.category} · 현재 문제: ${D.meta.problem}`;
+document.getElementById('meta').innerHTML = `분석 브랜드 ${D.brands.length}개 (경쟁사 ${comps.length})<br>업데이트 ${esc(D.meta.updated)}`;
+document.getElementById('sampleBar').hidden = !D.meta.isSample;
+
+// tabs
+const charts = {};
+document.querySelectorAll('#nav button').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b===btn));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.id==='t-'+btn.dataset.t));
+  Object.values(charts).forEach(c=>c.resize());
+});
+
+// ---------- 요약 ----------
+const compAvgPrice = avg(comps.map(b=>b.salePrice));
+const priceGap = (ours.salePrice - compAvgPrice) / compAvgPrice * 100;
+const compAvgReview = avg(comps.map(b=>b.reviews));
+const compAvgTotal = avg(comps.map(total));
+const bestComp = comps.slice().sort((a,b)=>total(b)-total(a))[0];
+document.getElementById('kpis').innerHTML = [
+  { l:'우리 종합 점수', v:`${total(ours)}<small>/ ${maxTotal}</small>`, c:`경쟁 평균 ${compAvgTotal.toFixed(1)}점 · <span class="${total(ours)<compAvgTotal?'neg':'pos'}">${(total(ours)-compAvgTotal).toFixed(1)}점</span>` },
+  { l:'실구매가 (경쟁 평균 대비)', v:won(ours.salePrice), c:`경쟁 평균 ${won(Math.round(compAvgPrice))} · <span class="${priceGap>0?'neg':'pos'}">${priceGap>0?'+':''}${priceGap.toFixed(1)}%</span>` },
+  { l:'리뷰 수', v:`${fmt(ours.reviews)}<small>건</small>`, c:`경쟁 평균 ${fmt(Math.round(compAvgReview))}건 · <span class="neg">${(ours.reviews/compAvgReview*100).toFixed(0)}% 수준</span>` },
+  { l:'가장 강한 경쟁사', v:`<span style="font-size:22px">${esc(bestComp.name)}</span>`, c:`종합 ${total(bestComp)}점 · ${esc(bestComp.usp[0]||'')}` }
+].map(k=>`<div class="card kpi"><div class="lbl">${k.l}</div><div class="val">${k.v}</div><div class="cmp">${k.c}</div></div>`).join('');
+
+document.getElementById('diag').innerHTML = D.summary.map((s,i)=>`<li><span class="n">${i+1}</span><span class="txt">${esc(s)}</span></li>`).join('');
+
+Chart.defaults.font.family = 'Pretendard, sans-serif';
+Chart.defaults.color = '#4b5563';
+const tip = { backgroundColor:'#111827', padding:10, cornerRadius:8, titleFont:{weight:'700'} };
+
+charts.radar = new Chart(document.getElementById('radar'), {
+  type:'radar',
+  data:{ labels:D.criteria.map(c=>c.label), datasets:[
+    { label:'우리 브랜드', data:D.criteria.map(c=>ours.scores[c.key]), borderColor:css('--ours'), backgroundColor:'rgba(37,99,235,.12)', borderWidth:2, pointRadius:4, pointBackgroundColor:css('--ours'), pointBorderColor:'#fff', pointBorderWidth:2 },
+    { label:'경쟁사 평균', data:D.criteria.map(c=>+avg(comps.map(b=>b.scores[c.key])).toFixed(1)), borderColor:css('--avg'), backgroundColor:'rgba(245,158,11,.08)', borderWidth:2, borderDash:[5,4], pointRadius:4, pointBackgroundColor:css('--avg'), pointBorderColor:'#fff', pointBorderWidth:2 }
+  ]},
+  options:{ maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{...tip, callbacks:{label:c=>` ${c.dataset.label}: ${c.raw}점`}} },
+    scales:{ r:{ min:0, max:5, ticks:{stepSize:1, backdropColor:'transparent', color:'#9ca3af', font:{size:10}}, grid:{color:'#e5e7eb'}, angleLines:{color:'#e5e7eb'}, pointLabels:{font:{size:12.5, weight:'600'}, color:'#374151'} } } }
+});
+
+const pLabel = {1:'즉시', 2:'이번 달', 3:'중장기'};
+document.getElementById('topActions').innerHTML = D.actions.slice().sort((a,b)=>a.priority-b.priority).slice(0,3).map(a=>`
+  <div class="card"><span class="badge b-p${a.priority}">${pLabel[a.priority]} · ${esc(a.area)}</span>
+  <p class="ttl" style="font-weight:700;margin:10px 0 6px">${esc(a.action)}</p>
+  <p class="txt" style="font-size:13px;color:var(--ink2)">참고: ${esc(a.benchmark)}</p></div>`).join('');
+
+// ---------- 가격 ----------
+const barColors = D.brands.map(b=>b.isOurs?css('--ours'):css('--comp'));
+const barOpts = (unit) => ({ maintainAspectRatio:false, indexAxis:'y',
+  plugins:{ legend:{display:false}, tooltip:{...tip, callbacks:{label:c=>` ${fmt(c.raw)}${unit}`}} },
+  scales:{ x:{ beginAtZero:true, grid:{color:'#f0f1f3'}, border:{display:false}, ticks:{callback:v=>fmt(v)} }, y:{ grid:{display:false}, border:{display:false}, ticks:{font:{weight:'600'}} } } });
+const bar = (id, vals, unit) => charts[id] = new Chart(document.getElementById(id), {
+  type:'bar', data:{ labels:D.brands.map(b=>b.name), datasets:[{ data:vals, backgroundColor:barColors, borderRadius:4, borderSkipped:'start', barThickness:22 }] }, options:barOpts(unit) });
+bar('priceChart', D.brands.map(b=>b.salePrice), '원');
+
+document.getElementById('offerTbl').innerHTML = `<thead><tr><th>브랜드</th><th class="num">정가</th><th class="num">판매가</th><th class="num">할인율</th><th>쿠폰</th><th>배송비</th><th>사은품</th><th>묶음 구성</th></tr></thead><tbody>` +
+  D.brands.map(b=>`<tr class="${b.isOurs?'ours':''}"><td>${brandCell(b)}</td><td class="num">${won(b.listPrice)}</td><td class="num"><b>${won(b.salePrice)}</b></td>
+  <td class="num">${Math.round((1-b.salePrice/b.listPrice)*100)}%</td><td>${esc(b.coupon)}</td><td>${esc(b.shipping)}</td><td>${esc(b.gift)}</td><td>${esc(b.bundle)}</td></tr>`).join('') + '</tbody>';
+
+// ---------- 상세페이지 ----------
+document.getElementById('pageCards').innerHTML = D.brands.map(b=>`
+  <div class="card pcard ${b.isOurs?'ours':''}">
+    <div class="top">${brandCell(b)}<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.platform)} 페이지 열기 ↗</a></div>
+    <div class="hero"><small>첫 화면 메시지</small>${esc(b.heroMessage)}</div>
+    <div class="flow">${b.structure.map((s,i)=>`${i?'<b>›</b>':''}<span>${esc(s)}</span>`).join('')}</div>
+    <div class="row"><span class="k">길이·영상</span><span>${esc(b.length)} · 영상 <span class="badge ${b.video?'b-yes':'b-no'}">${b.video?'있음':'없음'}</span> GIF <span class="badge ${b.gif?'b-yes':'b-no'}">${b.gif?'있음':'없음'}</span></span></div>
+    <div class="row"><span class="k">USP</span><span class="chips">${b.usp.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</span></div>
+    <div class="row"><span class="k">신뢰 요소</span><span class="chips">${b.trust.map(x=>`<span class="chip t">${esc(x)}</span>`).join('')}</span></div>
+    <div class="row"><span class="k">구매 장벽</span><span class="chips">${b.barriers.map(x=>`<span class="chip x">${esc(x)}</span>`).join('')}</span></div>
+  </div>`).join('');
+
+// ---------- 리뷰 ----------
+bar('reviewChart', D.brands.map(b=>b.reviews), '건');
+bar('photoChart', D.brands.map(b=>b.photoReviewPct), '%');
+document.getElementById('reviewTbl').innerHTML = `<thead><tr><th>브랜드</th><th class="num">리뷰 수</th><th class="num">평점</th><th class="num">포토리뷰</th><th>칭찬</th><th>불만</th></tr></thead><tbody>` +
+  D.brands.map(b=>`<tr class="${b.isOurs?'ours':''}"><td>${brandCell(b)}</td><td class="num">${fmt(b.reviews)}</td><td class="num">${b.rating.toFixed(1)}</td><td class="num">${b.photoReviewPct}%</td>
+  <td><span class="chips">${b.praise.map(x=>`<span class="chip t">${esc(x)}</span>`).join('')}</span></td>
+  <td><span class="chips">${b.complaints.map(x=>`<span class="chip x">${esc(x)}</span>`).join('')}</span></td></tr>`).join('') + '</tbody>';
+
+// ---------- 점수표 ----------
+const gapFlag = c => { const best = Math.max(...comps.map(b=>b.scores[c.key])); return best - ours.scores[c.key] >= 2; };
+document.getElementById('scoreTbl').innerHTML = `<thead><tr><th>항목</th>${D.brands.map(b=>`<th class="c">${esc(b.name)}</th>`).join('')}<th class="c">경쟁 평균</th><th>판단</th></tr></thead><tbody>` +
+  D.criteria.map(c=>{ const a = avg(comps.map(b=>b.scores[c.key])); const flag = gapFlag(c);
+    return `<tr><td><b>${esc(c.label)}</b></td>${D.brands.map(b=>`<td class="sc s${b.scores[c.key]}">${b.scores[c.key]}</td>`).join('')}
+    <td class="sc">${a.toFixed(1)}</td><td>${flag?'<span class="badge b-p1">▲ 우선 개선</span>':(ours.scores[c.key]>=a?'<span class="badge b-yes">● 우위</span>':'<span class="badge b-p3">– 보통</span>')}</td></tr>`; }).join('') +
+  `<tr class="total"><td>합계</td>${D.brands.map(b=>`<td class="sc">${total(b)}</td>`).join('')}<td class="sc">${compAvgTotal.toFixed(1)}</td><td></td></tr></tbody>`;
+
+// ---------- 개선 액션 ----------
+document.getElementById('actionTbl').innerHTML = `<thead><tr><th>우선순위</th><th>영역</th><th>문제</th><th>경쟁사 참고</th><th>개선 액션</th><th>난이도</th><th>기대 효과</th></tr></thead><tbody>` +
+  D.actions.slice().sort((a,b)=>a.priority-b.priority).map(a=>`<tr><td><span class="badge b-p${a.priority}">${pLabel[a.priority]}</span></td><td><b>${esc(a.area)}</b></td>
+  <td>${esc(a.issue)}</td><td>${esc(a.benchmark)}</td><td><b>${esc(a.action)}</b></td><td>${esc(a.effort)}</td><td>${esc(a.impact)}</td></tr>`).join('') + '</tbody>';
+
+// ---------- 분석 대상 ----------
+document.getElementById('srcTbl').innerHTML = `<thead><tr><th>브랜드</th><th>플랫폼</th><th>상품</th><th>URL</th></tr></thead><tbody>` +
+  D.brands.map(b=>`<tr class="${b.isOurs?'ours':''}"><td>${brandCell(b)}</td><td>${esc(b.platform)}</td><td>${esc(b.product)}</td><td><a class="u" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url)}</a></td></tr>`).join('') + '</tbody>';
+document.getElementById('crit').innerHTML = D.criteria.map(c=>`<dt>${esc(c.label)}</dt><dd>${esc(c.desc)}</dd>`).join('');
+</script>
+</body>
+</html>
