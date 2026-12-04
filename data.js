@@ -65,7 +65,7 @@ window.DATA = {
 
   brands: [
     {
-      id: "ours", name: "우리 브랜드", isOurs: true,
+      id: "ours", name: "내 광고주", isOurs: true,
       url: "https://example.com/ours", platform: "스마트스토어",
       product: "대표 상품명",
       listPrice: 39000, salePrice: 32900, coupon: "없음",
@@ -82,7 +82,7 @@ window.DATA = {
       tech: {
         platform: "네이버 스마트스토어", hosting: "네이버 (자체 인프라)", cdn: "shop-phinf.pstatic.net",
         tools: { naverWcs: "스마트스토어 기본", naverPay: true },
-        seo: { title: "대표 상품명 : 우리 브랜드", desc: false, og: true, schema: false, viewport: true },
+        seo: { title: "대표 상품명 : 내 광고주", desc: false, og: true, schema: false, viewport: true },
         notes: ["스마트스토어는 외부 픽셀(메타·GA4) 직접 설치 불가 — 메타 광고 성과가 광고관리자에 잡히지 않음", "메타 광고 시 공유 항목(협력광고) 또는 자사몰 랜딩 필요"]
       },
       scores: { price: 3, offer: 1, firstView: 2, usp: 2, trust: 2, review: 3, visual: 3, ease: 4 }
@@ -160,8 +160,8 @@ window.DATA = {
 
   // 핵심 진단 (요약 탭 상단)
   summary: [
-    "경쟁사 3곳 모두 첫 화면에 '혜택'이나 '판매량 숫자'를 걸었고, 우리만 브랜드 소개로 시작함",
-    "우리 실구매가는 경쟁 평균보다 높은데 쿠폰·사은품·묶음 구성이 하나도 없음",
+    "경쟁사 3곳 모두 첫 화면에 '혜택'이나 '판매량 숫자'를 걸었고, 광고주만 브랜드 소개로 시작함",
+    "광고주 실구매가는 경쟁 평균보다 높은데 쿠폰·사은품·묶음 구성이 하나도 없음",
     "리뷰 수가 경쟁 평균의 1/10 수준이고, 그마저 페이지 하단에만 노출됨"
   ],
 
