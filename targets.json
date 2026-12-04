@@ -10,5 +10,29 @@
     "name": "나비엔하우스",
     "url": "https://www.navienhouse.com/",
     "platform": "자사몰"
+  },
+  {
+    "type": "comp",
+    "name": "하루공식",
+    "url": "https://harugongsik.co.kr/",
+    "platform": "자사몰"
+  },
+  {
+    "type": "comp",
+    "name": "지누스",
+    "url": "https://www.zinus.co.kr/main/index.php",
+    "platform": "자사몰"
+  },
+  {
+    "type": "comp",
+    "name": "소닉슬립",
+    "url": "https://m.sonicsleep.co.kr/",
+    "platform": "자사몰"
+  },
+  {
+    "type": "comp",
+    "name": "루모스",
+    "url": "https://lumosbed.com/",
+    "platform": "자사몰"
   }
 ]

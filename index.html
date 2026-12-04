@@ -402,7 +402,8 @@ document.querySelectorAll('#nav button').forEach(btn => btn.onclick = () => {
 });
 
 // ---------- 요약 ----------
-const compAvgPrice = avg(comps.map(b=>b.salePrice));
+const median = arr => { const a = nums(arr).sort((x,y)=>x-y); if (!a.length) return NaN; const m = Math.floor(a.length/2); return a.length % 2 ? a[m] : (a[m-1]+a[m])/2; };
+const compAvgPrice = median(comps.map(b=>b.salePrice));
 const priceGap = isNum(ours.salePrice) ? (ours.salePrice - compAvgPrice) / compAvgPrice * 100 : NaN;
 const compAvgReview = avg(comps.map(b=>b.reviews));
 const compAvgTotal = avg(comps.map(total));
@@ -410,7 +411,7 @@ const bestComp = comps.slice().sort((a,b)=>total(b)-total(a))[0] || { name:'-', 
 const reviewRatio = isNum(ours.reviews) && isNum(compAvgReview) && compAvgReview ? ours.reviews/compAvgReview*100 : NaN;
 document.getElementById('kpis').innerHTML = [
   { l:'광고주 종합 점수', v:`${total(ours)}<small>/ ${maxTotal}</small>`, c:`경쟁 평균 ${fx(compAvgTotal)}점 · <span class="${total(ours)<compAvgTotal?'neg':'pos'}">${fx(total(ours)-compAvgTotal)}점</span>` },
-  { l:'실구매가 (경쟁 평균 대비)', v:won(ours.salePrice), c:`경쟁 평균 ${won(Math.round(compAvgPrice))} · <span class="${priceGap>0?'neg':'pos'}">${priceGap>0?'+':''}${fx(priceGap)}%</span>` },
+  { l:'판매가 (경쟁 중간값 대비)', v:won(ours.salePrice), c:`경쟁 중간값 ${won(Math.round(compAvgPrice))} · <span class="${priceGap>0?'neg':'pos'}">${priceGap>0?'+':''}${fx(priceGap)}%</span>` },
   { l:'리뷰 수', v:`${fmt(ours.reviews)}<small>건</small>`, c:`경쟁 평균 ${fmt(Math.round(compAvgReview))}건 · <span class="${reviewRatio<100?'neg':'pos'}">${reviewRatio>=200?'약 '+Math.round(reviewRatio/100)+'배':fx(reviewRatio,0)+'% 수준'}</span>` },
   { l:'가장 강한 경쟁사', v:`<span style="font-size:22px">${esc(bestComp.name)}</span>`, c:`종합 ${total(bestComp)}점 · ${esc(bestComp.usp[0]||'')}` }
 ].map(k=>`<div class="card kpi"><div class="lbl">${k.l}</div><div class="val">${k.v}</div><div class="cmp">${k.c}</div></div>`).join('');

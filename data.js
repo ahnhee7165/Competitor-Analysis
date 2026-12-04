@@ -2,12 +2,12 @@
 window.DATA = {
   "meta": {
     "title": "경쟁사 상세페이지 분석",
-    "category": "매트리스·숙면 · 바르누이 vs 나비엔하우스",
-    "updated": "2026-12-04 13:50",
+    "category": "매트리스·숙면 · 바르누이 vs 경쟁사 5곳",
+    "updated": "2026-12-04 14:50",
     "isSample": false,
     "aiAnalyzed": true,
     "problem": "유입 대비 구매 전환이 낮음",
-    "runId": "manual-20261204"
+    "runId": "manual-20261204-2"
   },
   "criteria": [
     {
@@ -401,20 +401,384 @@ window.DATA = {
           "분석 상품: 숙면매트 온수 EMW723 (온수매트 — 매트리스와 제품군은 다르지만 '숙면' 수요를 두고 경쟁)"
         ]
       }
+    },
+    {
+      "id": "c2",
+      "name": "하루공식",
+      "isOurs": false,
+      "url": "https://harugongsik.co.kr/",
+      "pageUrl": "https://harugongsik.co.kr/product/detail.html?product_no=11",
+      "platform": "자사몰",
+      "product": "하루공식 매트리스 공식01·03 · 슈퍼싱글",
+      "listPrice": 2000000,
+      "salePrice": 499000,
+      "coupon": "회원가입 첫 구매 10,000원",
+      "shipping": "전국 무료배송 · 전문 기사 설치 · 배송일 지정",
+      "gift": "포토리뷰 작성 시 스타벅스 쿠폰",
+      "bundle": "슈퍼싱글 단일 사이즈",
+      "reviews": 141,
+      "rating": 5.0,
+      "photoReviewPct": null,
+      "heroMessage": "키와 몸무게로 만든 당신만의 공식 매트리스",
+      "structure": [
+        "고민 제기: 왜 고르기 어려울까",
+        "답: '누가' 눕는지가 기준",
+        "체형별 공식 소개",
+        "체형 확인·카카오 문의 버튼",
+        "75% 특가 499,000원",
+        "구매 혜택 3종",
+        "비압축 배송·설치 과정",
+        "사람마다 몸이 다른 이유",
+        "논문 데이터 기반 체형 공식",
+        "제품 구조"
+      ],
+      "length": "김",
+      "video": false,
+      "gif": true,
+      "usp": [
+        "키·몸무게별 맞춤 공식",
+        "비압축 배송",
+        "한 사이즈·한 가격으로 단순한 구매"
+      ],
+      "trust": [
+        "리뷰 평점 5.0",
+        "만족 고객 비율 100%",
+        "논문 데이터 기반 설계"
+      ],
+      "barriers": [
+        "정가 200만원 대비 75% 할인 표기는 과장으로 보일 수 있음",
+        "리뷰 141건으로 적음",
+        "리뷰 영역에 템플릿 코드({$name_or_img_tag})가 그대로 노출됨"
+      ],
+      "praise": [
+        "가성비 좋음",
+        "탄탄하고 흔들림 없음",
+        "두께감이 있어 안정적"
+      ],
+      "complaints": [
+        "생각보다 단단함"
+      ],
+      "scores": {
+        "price": 3,
+        "offer": 4,
+        "firstView": 5,
+        "usp": 5,
+        "trust": 3,
+        "review": 3,
+        "visual": 4,
+        "ease": 5
+      },
+      "tech": {
+        "platform": "카페24",
+        "hosting": "카페24 쇼핑몰 호스팅",
+        "cdn": "ecimg.cafe24img.com · img.echosting.cafe24.com",
+        "tools": {
+          "metaPixel": "1763734208045902",
+          "naverWcs": "s_3b47b2ab6e55",
+          "googleAds": "AW-18566264980",
+          "ga4": "G-3C98LWRKRL",
+          "gtm": "GTM-KDD7P6K5",
+          "clarity": true,
+          "kakaoSync": true,
+          "naverPay": true
+        },
+        "seo": {
+          "title": "하루공식 매트리스 | 키와 몸무게로 고르는 공식01·공식03",
+          "desc": true,
+          "og": true,
+          "schema": true,
+          "viewport": false
+        },
+        "notes": [
+          "목록 외 추가 탐지: 온리뷰(onreview) 리뷰 솔루션, 카카오 톡체크아웃 간편구매",
+          "상세를 스크롤해도 오른쪽 구매 박스가 따라옴",
+          "메타 설명에 체형 수치(키·몸무게)를 넣어 검색 결과에서 바로 구분됨",
+          "메타 CAPI 흔적 없음",
+          "분석 상품: 하루공식 매트리스 (product_no=11)"
+        ]
+      }
+    },
+    {
+      "id": "c3",
+      "name": "지누스",
+      "isOurs": false,
+      "url": "https://www.zinus.co.kr/main/index.php",
+      "pageUrl": "https://www.zinus.co.kr/goods/goods_view.php?goodsNo=1000000365",
+      "platform": "자사몰",
+      "product": "얼티마 럭스S 하이브리드 매트리스 · 슈퍼싱글",
+      "listPrice": null,
+      "salePrice": 464900,
+      "coupon": "상시 15% 할인 적용가",
+      "shipping": "설치배송 여부 별도 선택 (미신청·수도권·지방·제주)",
+      "gift": "없음",
+      "bundle": "프레임 별도 구매",
+      "reviews": 3654,
+      "rating": null,
+      "photoReviewPct": null,
+      "heroMessage": "얼티마 럭스S 하이브리드 매트리스 (제품명 + 연출컷)",
+      "structure": [
+        "제품명·연출컷",
+        "독립 포켓 스프링",
+        "더블 레이어폼(그린티+젤)",
+        "Sanitized 항균",
+        "스펙·배송/반품/설치 탭"
+      ],
+      "length": "김",
+      "video": true,
+      "gif": true,
+      "usp": [
+        "그린티+젤 더블 레이어폼",
+        "Sanitized 항균 처리"
+      ],
+      "trust": [
+        "현대백화점 그룹",
+        "리뷰 3,654건",
+        "글로벌 매트리스 기업"
+      ],
+      "barriers": [
+        "'최종 가격은 옵션 선택 후 확인' — 설치배송을 지역별로 따로 골라야 함",
+        "쿠폰·사은품 같은 지금 사야 할 이유가 거의 없음"
+      ],
+      "praise": [
+        "상세 내 후기 기준으로는 확인되지 않음"
+      ],
+      "complaints": [
+        "상세 내 후기 기준으로는 확인되지 않음"
+      ],
+      "scores": {
+        "price": 4,
+        "offer": 2,
+        "firstView": 3,
+        "usp": 3,
+        "trust": 5,
+        "review": 4,
+        "visual": 4,
+        "ease": 4
+      },
+      "tech": {
+        "platform": "고도몰",
+        "hosting": "NHN커머스 고도몰 호스팅",
+        "cdn": "godomall-storage.cdn-nhncommerce.com",
+        "tools": {
+          "metaPixel": "3375185519238668, 788904278249499",
+          "naverWcs": true,
+          "kakaoPixel": "7712830269025202538",
+          "googleAds": "AW-781545976",
+          "criteo": true,
+          "mobon": "mediacategory 태그",
+          "ga4": "G-X63S949F3W",
+          "gtm": "GTM-TN2GC8T",
+          "naverPay": true,
+          "tossPay": true
+        },
+        "seo": {
+          "title": "지누스",
+          "desc": true,
+          "og": true,
+          "schema": false,
+          "viewport": true
+        },
+        "notes": [
+          "목록 외 추가 탐지: 타불라, 당근 광고 픽셀, 와이더플래닛",
+          "상품 페이지 제목이 '지누스'로 고정돼 검색·공유 시 상품명이 안 보임",
+          "오른쪽 구매 박스 고정, 상세·리뷰(3,654)·Q&A 탭 구성",
+          "상세는 일부 구간만 샘플로 확인",
+          "분석 상품: 얼티마 럭스S 하이브리드 (Best 표시 상품)"
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "name": "소닉슬립",
+      "isOurs": false,
+      "url": "https://m.sonicsleep.co.kr/",
+      "pageUrl": "https://m.sonicsleep.co.kr/goods/goods_view.php?goodsNo=1000000017",
+      "platform": "자사몰",
+      "product": "ALL NEW 모션베드 매트리스",
+      "listPrice": 2380000,
+      "salePrice": 1190000,
+      "coupon": "전 카드사 12개월 무이자",
+      "shipping": "전국 배송비·설치비 무료",
+      "gift": "기능성 경추베개",
+      "bundle": "오믈렛 프레임 옵션",
+      "reviews": 1813,
+      "rating": null,
+      "photoReviewPct": null,
+      "heroMessage": "신제품 ALL NEW 모션베드 사전예약 OPEN",
+      "structure": [
+        "이벤트 4종 요약",
+        "후기 보기·구매 버튼",
+        "신제품 사전예약 OPEN",
+        "라이프스타일 연출컷",
+        "제품 기능 설명",
+        "KC 인증·상품 정보"
+      ],
+      "length": "김",
+      "video": false,
+      "gif": true,
+      "usp": [
+        "프레임 없이 매트리스가 움직임",
+        "버튼 하나로 상체·다리 조절",
+        "30일 홈 무료체험"
+      ],
+      "trust": [
+        "KC 안전인증",
+        "리뷰 1,813건",
+        "쇼룸 연중무휴(07~24시)"
+      ],
+      "barriers": [
+        "상세가 매우 길어 핵심 정보를 찾기 어려움",
+        "119만원 고가"
+      ],
+      "praise": [
+        "상세 내 후기 기준으로는 확인되지 않음"
+      ],
+      "complaints": [
+        "상세 내 후기 기준으로는 확인되지 않음"
+      ],
+      "scores": {
+        "price": 2,
+        "offer": 5,
+        "firstView": 4,
+        "usp": 5,
+        "trust": 4,
+        "review": 4,
+        "visual": 5,
+        "ease": 4
+      },
+      "tech": {
+        "platform": "고도몰",
+        "hosting": "NHN커머스 고도몰 호스팅",
+        "cdn": "cdn-saas-web-219-166.cdn-nhncommerce.com",
+        "tools": {
+          "metaPixel": "772976011640251",
+          "naverWcs": "s_20e34cd145b7",
+          "kakaoPixel": "827103569058942223",
+          "googleAds": "AW-16542157339",
+          "tiktokPixel": true,
+          "mobon": true,
+          "dable": true,
+          "ga4": "G-TEYMJQQQDZ",
+          "gtm": "GTM-NLLH9545",
+          "clarity": true,
+          "acecounter": true,
+          "naverPay": true
+        },
+        "seo": {
+          "title": "소닉슬립 ALL NEW 모션베드 매트리스 | 소닉슬립 공식몰",
+          "desc": true,
+          "og": true,
+          "schema": false,
+          "viewport": true
+        },
+        "notes": [
+          "목록 외 추가 탐지: 와이더플래닛, onetag",
+          "광고 매체 7곳(메타·네이버·카카오·구글·틱톡·모비온·데이블) 전환추적 — 비교 대상 중 가장 촘촘함",
+          "상단 행사 카운트다운 타이머 + 하단 고정 '고객 후기 보기(1,813) / 구매하기' 바",
+          "24시간 상담톡 · 카카오 플러스친구 문의 버튼",
+          "분석 상품: ALL NEW 모션베드 매트리스 (모션베드 — 일반 매트리스보다 고가 제품군)"
+        ]
+      }
+    },
+    {
+      "id": "c5",
+      "name": "루모스",
+      "isOurs": false,
+      "url": "https://lumosbed.com/",
+      "pageUrl": "https://lumosbed.com/sealy/?idx=108",
+      "platform": "자사몰",
+      "product": "씰리 포스처피딕 엘리트 하이브리드 하이 포인트 II · 퀸",
+      "listPrice": 6879000,
+      "salePrice": 3990000,
+      "coupon": "블랙프라이데이 쇼룸가 (쇼룸 방문 구매 전용)",
+      "shipping": "구매 안내 페이지에 별도 안내",
+      "gift": "매트리스 구매 시 프레임 최대 40% 할인",
+      "bundle": "프레임 할인 연계",
+      "reviews": null,
+      "rating": null,
+      "photoReviewPct": null,
+      "heroMessage": "블랙프라이데이 쇼룸가 · 정상가 대비 약 42%",
+      "structure": [
+        "행사 쇼룸가",
+        "모델 특징 요약",
+        "전시 여부 확인·톡톡 문의",
+        "단단함(Firm·Medium·Soft) 비교",
+        "쇼룸 방문 안내",
+        "온라인 구매(스마트스토어) 연결"
+      ],
+      "length": "짧음",
+      "video": true,
+      "gif": false,
+      "usp": [
+        "씰리·템퍼페딕·스턴스앤포스터 미국 수입 모델",
+        "일산·하남 쇼룸에서 직접 체험"
+      ],
+      "trust": [
+        "미국 수입 브랜드",
+        "쇼룸 운영"
+      ],
+      "barriers": [
+        "행사가는 쇼룸 방문 구매 전용",
+        "온라인 구매는 스마트스토어로 이동해야 함"
+      ],
+      "praise": [
+        "확인되지 않음 (구매·설치 후기 페이지 별도)"
+      ],
+      "complaints": [
+        "확인되지 않음"
+      ],
+      "scores": {
+        "price": 1,
+        "offer": 3,
+        "firstView": 4,
+        "usp": 4,
+        "trust": 4,
+        "review": 2,
+        "visual": 3,
+        "ease": 2
+      },
+      "tech": {
+        "platform": "아임웹",
+        "hosting": "아임웹 호스팅",
+        "cdn": "cdn.imweb.me · vendor-cdn.imweb.me",
+        "tools": {
+          "metaPixel": "246553493808838",
+          "naverWcs": "s_1d443e107776",
+          "googleAds": "AW-16664120300",
+          "ga4": "G-LY8GVZC0DW",
+          "naverPay": true,
+          "kakaoPay": true,
+          "tossPay": true
+        },
+        "seo": {
+          "title": "씰리 엘리트 하이브리드 하이 포인트 II | 루모스",
+          "desc": true,
+          "og": true,
+          "schema": true,
+          "viewport": true
+        },
+        "notes": [
+          "목록 외 추가 탐지: 당근 광고 픽셀",
+          "자사몰은 정보·쇼룸 예약용, 결제는 스마트스토어 — 자사몰 픽셀로는 구매 전환이 잡히지 않는 구조",
+          "프리미엄 수입 매트리스 쇼룸형(O2O) — 가격대가 달라 직접 경쟁보다는 참고용",
+          "분석 상품: 씰리 포스처피딕 엘리트 하이브리드 하이 포인트 II"
+        ]
+      }
     }
   ],
   "summary": [
-    "옵션 금액이 정가 기준(슈퍼싱글 +189,000원)으로 표기되고, 선택하면 상품 줄에 정가 739,000원이 떠요. 상세의 사이즈별 가격표(399,000원)와 숫자가 세 번 달라져 구매 직전 이탈을 만들 수 있어요. 나비엔은 '최대혜택가 429,000원' 하나만 보여줘요.",
-    "상세페이지 앞부분 약 7천px이 전문의 영상·야구선수·판매량·후기·이벤트로 채워져, 광고로 들어온 사람이 '이 매트리스가 뭔지'를 한참 뒤에야 봐요. 나비엔은 고민 제기 → 원인 → 제품 순으로 바로 이어져요.",
-    "신뢰 근거(리뷰 9,581건·누적 판매 3만)는 경쟁사보다 훨씬 강한데, 메타 CAPI가 없고 GA4가 2개 설치돼 광고 최적화 데이터의 질이 떨어질 수 있어요. 나비엔은 CAPI·크리테오·당근·타불라까지 전환 데이터를 촘촘히 모아요."
+    "옵션 금액이 정가 기준(슈퍼싱글 +189,000원)으로 표기되고, 선택하면 정가 739,000원이 떠서 상세의 399,000원과 엇갈려요. 경쟁사 5곳 중 이런 곳은 없어요. 하루공식은 슈퍼싱글 499,000원 하나, 나비엔은 '최대혜택가' 하나만 보여줘요.",
+    "첫 화면에서 '왜 이 매트리스인지'가 늦게 나와요. 하루공식은 '왜 고르기 어려울까요?' → 체형 확인 버튼, 나비엔은 고민 제기 → 원인 순으로 바로 들어가요. 바르누이는 상세 약 7천px 뒤에야 제품 소개가 나와요.",
+    "구매를 망설이게 하는 위험을 덜어주는 장치가 구매 영역에 안 보여요. 소닉슬립은 12개월 무이자·배송·설치 무료·사은품·30일 홈 체험을 맨 위에, 하루공식은 무료 설치배송·배송일 지정·첫 구매 쿠폰을 앞쪽에 둬요.",
+    "경쟁사 5곳 중 4곳은 상세를 스크롤해도 구매 버튼이 따라오는데(오른쪽 고정 박스 또는 하단 바), 바르누이는 따라오지 않아요. 메타 CAPI도 없어요. 리뷰 9,581건이라는 압도적인 강점이 전환으로 이어지지 못하고 있어요."
   ],
   "actions": [
     {
       "priority": 1,
       "area": "가격 표기",
       "issue": "옵션명이 정가 기준 차액, 선택 시 정가 739,000원 노출 → 결제가 399,000원과 불일치",
-      "benchmark": "나비엔: 최대혜택가 하나만 크게 노출",
-      "action": "카페24 옵션명을 '슈퍼싱글(SS) 399,000원'처럼 할인가로 바꾸고, 옵션 추가금액도 할인가 기준으로 재설정",
+      "benchmark": "하루공식: 슈퍼싱글 499,000원 한 가격 / 나비엔: 최대혜택가 하나",
+      "action": "카페24 옵션명을 '슈퍼싱글(SS) 399,000원'처럼 할인가로 바꾸고 추가금액도 할인가 기준으로 재설정",
       "effort": "낮음",
       "impact": "높음"
     },
@@ -422,26 +786,44 @@ window.DATA = {
       "priority": 1,
       "area": "첫 화면",
       "issue": "제품 소개가 상세 약 7천px 뒤에 등장",
-      "benchmark": "나비엔: 고민 제기 → 원인 → 제품을 첫 화면 안에서 연결",
-      "action": "상세 맨 위에 [사이즈별 혜택가표 + 핵심 3줄(척추전문의·3ZONE·리뷰 9,500+)]을 두고, 야구선수·이벤트 섹션은 아래로 이동",
+      "benchmark": "하루공식: '왜 고르기 어려울까요?' → 체형 확인 버튼 / 나비엔: 고민 → 원인 → 제품",
+      "action": "상세 맨 위에 [허리 고민 한 줄 + 사이즈별 혜택가 + 핵심 3줄(척추전문의·3ZONE·리뷰 9,500+)] 배치, 야구선수·이벤트 섹션은 아래로",
       "effort": "낮음",
       "impact": "높음"
     },
     {
       "priority": 1,
-      "area": "광고↔랜딩 일치",
-      "issue": "광고 소재는 'S 기준 29만원대', 실제 많이 사는 SS·퀸은 39~49만원대",
-      "benchmark": "나비엔: 광고·목록·상세 가격 동일",
-      "action": "광고 소재에 SS 가격을 함께 표기하거나, 랜딩 첫 화면에 사이즈별 가격을 바로 보여주기",
+      "area": "위험 해소 혜택",
+      "issue": "반품 보장·무료배송·무이자 같은 안심 요소가 구매 영역에 안 보임",
+      "benchmark": "소닉슬립: 이벤트 4종(12개월 무이자·배송·설치 무료·사은품·30일 홈 체험)을 상품명 바로 아래 노출",
+      "action": "상품명 아래에 혜택 박스(60일 책임 반품·무료배송·무이자·카카오 쿠폰)를 텍스트로 고정 노출",
       "effort": "낮음",
       "impact": "높음"
+    },
+    {
+      "priority": 1,
+      "area": "구매 버튼",
+      "issue": "상세를 내려보는 동안 구매 버튼이 따라오지 않음",
+      "benchmark": "하루공식·지누스·나비엔: 오른쪽 고정 구매 박스 / 소닉슬립: 하단 고정 '후기 보기/구매하기' 바",
+      "action": "PC는 오른쪽 고정 구매 박스, 모바일은 하단 고정 '리뷰 9,581건 보기 / 구매하기' 바 적용",
+      "effort": "보통",
+      "impact": "높음"
+    },
+    {
+      "priority": 2,
+      "area": "라인업 선택 도우미",
+      "issue": "화이트·실버·블랙 라벨 차이를 상세 끝에서야 비교 가능",
+      "benchmark": "하루공식: 키·몸무게만 넣으면 맞는 공식 추천 + 카카오 상담 버튼",
+      "action": "상단에 '내 체형·선호 단단함으로 라벨 고르기' 버튼(간단 질문 2~3개 → 추천 라벨) 추가",
+      "effort": "보통",
+      "impact": "보통"
     },
     {
       "priority": 2,
       "area": "전환추적",
       "issue": "메타 CAPI 미적용, GA4 측정 ID 2개 중복",
-      "benchmark": "나비엔: CAPI 파라미터 빌더 + 픽셀 3개 + 크리테오·당근·타불라",
-      "action": "카페24 메타 채널(전환 API) 연동, GA4 중복 ID 정리 후 구매 이벤트 검증",
+      "benchmark": "나비엔: CAPI 파라미터 빌더 / 소닉슬립: 7개 매체 전환추적",
+      "action": "카페24 메타 채널(전환 API) 연동, GA4 중복 정리, 구매 이벤트 검증",
       "effort": "보통",
       "impact": "높음"
     },
@@ -449,26 +831,17 @@ window.DATA = {
       "priority": 2,
       "area": "구매 편의",
       "issue": "추가구성상품 5종이 구매 영역을 길게 차지",
-      "benchmark": "나비엔: 오른쪽 고정 구매 박스에 옵션·장바구니·구매만",
+      "benchmark": "하루공식: 옵션 3개(단단함·크기·체형)만",
       "action": "추가구성상품은 접어두거나 '함께 사면 좋은 상품'으로 하단 이동",
       "effort": "낮음",
-      "impact": "보통"
-    },
-    {
-      "priority": 2,
-      "area": "리뷰",
-      "issue": "리뷰 9,581건이 강점인데 평점·포토리뷰가 상단에 안 보임",
-      "benchmark": "나비엔: 상품명 바로 아래 평점 4.9(95건) 노출",
-      "action": "상품명 아래 평점·리뷰 수, 상세 상단에 체형·사이즈별 베스트 포토리뷰 위젯 배치",
-      "effort": "보통",
       "impact": "보통"
     },
     {
       "priority": 3,
       "area": "SEO",
       "issue": "상세 이미지 alt가 '화장품 상품 이미지' 템플릿 문구, 텍스트 정보 거의 없음",
-      "benchmark": "나비엔: 텍스트형 상세 + Product 구조화 데이터",
-      "action": "이미지 alt를 매트리스 설명으로 수정, 핵심 정보(사이즈·배송·반품) 텍스트로 추가, Product 구조화 데이터 적용",
+      "benchmark": "하루공식: 메타 설명에 체형 수치 / 나비엔: 텍스트형 상세 + Product 구조화 데이터",
+      "action": "이미지 alt를 매트리스 설명으로 수정, 사이즈·배송·반품 정보 텍스트로 추가, Product 구조화 데이터 적용",
       "effort": "보통",
       "impact": "보통"
     }
