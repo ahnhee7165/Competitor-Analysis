@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "type": "ours",
+    "name": "바르누이",
+    "url": "https://barnui.com/",
+    "platform": "자사몰"
+  },
+  {
+    "type": "comp",
+    "name": "나비엔하우스",
+    "url": "https://www.navienhouse.com/",
+    "platform": "자사몰"
+  }
+]

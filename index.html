@@ -411,7 +411,7 @@ const reviewRatio = isNum(ours.reviews) && isNum(compAvgReview) && compAvgReview
 document.getElementById('kpis').innerHTML = [
   { l:'광고주 종합 점수', v:`${total(ours)}<small>/ ${maxTotal}</small>`, c:`경쟁 평균 ${fx(compAvgTotal)}점 · <span class="${total(ours)<compAvgTotal?'neg':'pos'}">${fx(total(ours)-compAvgTotal)}점</span>` },
   { l:'실구매가 (경쟁 평균 대비)', v:won(ours.salePrice), c:`경쟁 평균 ${won(Math.round(compAvgPrice))} · <span class="${priceGap>0?'neg':'pos'}">${priceGap>0?'+':''}${fx(priceGap)}%</span>` },
-  { l:'리뷰 수', v:`${fmt(ours.reviews)}<small>건</small>`, c:`경쟁 평균 ${fmt(Math.round(compAvgReview))}건 · <span class="${reviewRatio<100?'neg':'pos'}">${fx(reviewRatio,0)}% 수준</span>` },
+  { l:'리뷰 수', v:`${fmt(ours.reviews)}<small>건</small>`, c:`경쟁 평균 ${fmt(Math.round(compAvgReview))}건 · <span class="${reviewRatio<100?'neg':'pos'}">${reviewRatio>=200?'약 '+Math.round(reviewRatio/100)+'배':fx(reviewRatio,0)+'% 수준'}</span>` },
   { l:'가장 강한 경쟁사', v:`<span style="font-size:22px">${esc(bestComp.name)}</span>`, c:`종합 ${total(bestComp)}점 · ${esc(bestComp.usp[0]||'')}` }
 ].map(k=>`<div class="card kpi"><div class="lbl">${k.l}</div><div class="val">${k.v}</div><div class="cmp">${k.c}</div></div>`).join('');
 
@@ -453,7 +453,7 @@ document.getElementById('offerTbl').innerHTML = `<thead><tr><th>브랜드</th><t
 // ---------- 상세페이지 ----------
 document.getElementById('pageCards').innerHTML = D.brands.map(b=>`
   <div class="card pcard ${b.isOurs?'ours':''}">
-    <div class="top">${brandCell(b)}<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.platform)} 페이지 열기 ↗</a></div>
+    <div class="top">${brandCell(b)}<a href="${esc(b.pageUrl||b.url)}" target="_blank" rel="noopener">${esc(b.platform)} 페이지 열기 ↗</a></div>
     <div class="hero"><small>첫 화면 메시지</small>${esc(b.heroMessage)}</div>
     <div class="flow">${b.structure.map((s,i)=>`${i?'<b>›</b>':''}<span>${esc(s)}</span>`).join('')}</div>
     <div class="row"><span class="k">길이·영상</span><span>${esc(b.length)} · 영상 <span class="badge ${b.video?'b-yes':'b-no'}">${b.video?'있음':'없음'}</span> GIF <span class="badge ${b.gif?'b-yes':'b-no'}">${b.gif?'있음':'없음'}</span></span></div>
