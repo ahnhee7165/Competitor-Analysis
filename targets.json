@@ -34,5 +34,17 @@
     "name": "루모스",
     "url": "https://lumosbed.com/",
     "platform": "자사몰"
+  },
+  {
+    "type": "comp",
+    "name": "수면밀도",
+    "url": "https://mildo.kr/",
+    "platform": "자사몰"
+  },
+  {
+    "type": "comp",
+    "name": "모먼스트",
+    "url": "https://momenst.co.kr/",
+    "platform": "자사몰"
   }
 ]
