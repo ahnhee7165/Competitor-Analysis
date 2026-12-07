@@ -183,6 +183,7 @@
   </div>
   <nav id="nav">
     <button data-t="summary" class="on">종합 요약</button>
+    <button data-t="gap">내 광고주 진단</button>
     <button data-t="price">가격·오퍼</button>
     <button data-t="page">상세페이지 구조</button>
     <button data-t="review">리뷰</button>
@@ -279,6 +280,9 @@
     <div class="card"><dl class="crit" id="crit"></dl>
       <p class="note">점수는 상세페이지를 직접 확인한 정성 평가입니다. 가격 경쟁력만 실구매가로 계산한 상대 점수입니다.</p></div>
   </section>
+
+  <!-- 내 광고주 진단 -->
+  <section class="tab" id="t-gap"><div id="gapRoot"></div></section>
 
   <!-- 소재분석 (메타 광고 라이브러리) -->
   <section class="tab" id="t-adlib" style="word-break:keep-all">
@@ -742,6 +746,6 @@ try { if (sessionStorage.getItem('ca_just_done')) { sessionStorage.removeItem('c
 
 renderTargets(); fillAdv();
 </script>
-<script>document.write('<script src="adlib.js?v=' + Date.now() + '"><\/script><script src="adlib-view.js?v=' + Date.now() + '"><\/script>');</script>
+<script>document.write('<script src="adlib.js?v=' + Date.now() + '"><\/script><script src="adlib-view.js?v=' + Date.now() + '"><\/script><script src="gap.js?v=' + Date.now() + '"><\/script><script src="gap-view.js?v=' + Date.now() + '"><\/script>');</script>
 </body>
 </html>
