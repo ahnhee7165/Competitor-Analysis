@@ -190,6 +190,7 @@
     <button data-t="score">점수표</button>
     <button data-t="action">개선 액션</button>
     <button data-t="source">분석 대상·기준</button>
+    <button data-t="adlib">소재분석</button>
     <button data-t="input">＋ URL 등록</button>
     <a class="navlink" href="best.html">스마트스토어 BEST ↗</a>
     <a class="navlink" href="ad-spend.html">네이버 광고비 비교 ↗</a>
@@ -278,6 +279,14 @@
     <div class="sec-title">점수 기준</div>
     <div class="card"><dl class="crit" id="crit"></dl>
       <p class="note">점수는 상세페이지를 직접 확인한 정성 평가입니다. 가격 경쟁력만 실구매가로 계산한 상대 점수입니다.</p></div>
+  </section>
+
+  <!-- 소재분석 (메타 광고 라이브러리) -->
+  <section class="tab" id="t-adlib" style="word-break:keep-all">
+    <div class="sec-title">경쟁사 메타 광고 소재</div>
+    <p class="sec-desc" id="adlibDesc"></p>
+    <div class="grid g3" id="adlibKpis"></div>
+    <div id="adlibBrands"></div>
   </section>
 
   <!-- URL 등록 -->
@@ -734,5 +743,6 @@ try { if (sessionStorage.getItem('ca_just_done')) { sessionStorage.removeItem('c
 
 renderTargets(); fillAdv();
 </script>
+<script>document.write('<script src="adlib.js?v=' + Date.now() + '"><\/script><script src="adlib-view.js?v=' + Date.now() + '"><\/script>');</script>
 </body>
 </html>
