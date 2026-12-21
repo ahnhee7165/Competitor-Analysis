@@ -1,6 +1,6 @@
 // 메타 광고 라이브러리 수집 결과 (예약 작업이 매주 갱신)
 window.ADLIB = {
- "updated": "2026-12-14 09:47",
+ "updated": "2026-12-21 09:47",
  "country": "KR",
  "status": "ACTIVE",
  "brands": [
@@ -8,41 +8,7 @@ window.ADLIB = {
    "name": "모먼스트",
    "pageId": "1296484580214867",
    "pageName": "모먼스트",
-   "ads": [
-    {
-     "id": "2597732907360751",
-     "page": "모먼스트",
-     "titles": [
-      "모먼스트",
-      "매트리스 겨울 할인"
-     ],
-     "created": "2026-12-14",
-     "start": "2026-12-14",
-     "url": "https://www.facebook.com/ads/library/?id=2597732907360751"
-    },
-    {
-     "id": "1836479690764264",
-     "page": "모먼스트",
-     "titles": [
-      "모먼스트",
-      "매트리스 겨울 할인"
-     ],
-     "created": "2026-12-14",
-     "start": "2026-12-14",
-     "url": "https://www.facebook.com/ads/library/?id=1836479690764264"
-    },
-    {
-     "id": "1835123151077880",
-     "page": "모먼스트",
-     "titles": [
-      "모먼스트",
-      "매트리스 겨울 할인"
-     ],
-     "created": "2026-12-14",
-     "start": "2026-12-14",
-     "url": "https://www.facebook.com/ads/library/?id=1835123151077880"
-    }
-   ],
+   "ads": [],
    "note": null
   },
   {
@@ -51,22 +17,22 @@ window.ADLIB = {
    "pageName": "수면밀도",
    "ads": [
     {
-     "id": "29792899146973996",
+     "id": "1664784081326300",
      "page": "수면밀도",
      "titles": [
       "매트리스와 함께 설계된 베개 (메모리폼 경추 베개)"
      ],
-     "created": "2026-12-01",
-     "start": "2026-12-01",
-     "url": "https://www.facebook.com/ads/library/?id=29792899146973996"
+     "created": "2026-12-18",
+     "start": "2026-12-18",
+     "url": "https://www.facebook.com/ads/library/?id=1664784081326300"
     },
     {
-     "id": "1141999198450029",
+     "id": "1554880176528183",
      "page": "수면밀도",
      "titles": [],
-     "created": "2026-12-01",
-     "start": "2026-12-01",
-     "url": "https://www.facebook.com/ads/library/?id=1141999198450029"
+     "created": "2026-12-18",
+     "start": "2026-12-18",
+     "url": "https://www.facebook.com/ads/library/?id=1554880176528183"
     },
     {
      "id": "4192123027746566",
